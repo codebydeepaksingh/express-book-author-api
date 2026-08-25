@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>All Books</title>
+</head>
+<body>
+    <div>
+<table class="w-full border-collapse bg-white shadow-lg rounded-lg overflow-hidden">            <thead class="bg-blue-600 text-white">
+                <tr>
+                    <th>Book Name</th>
+                    <th class="px-6 py-3 text-left">Book Author</th>
+                    <th class="px-6 py-3 text-left">Book Pages</th>
+                    <th class="px-6 py-3 text-left">Book Price</th>
+                    <th class="px-6 py-3 text-left">Book Availability</th>
+                    <th class="px-6 py-3 text-left">Issue</th>
+                    <th class="px-6 py-3 text-left">Return</th>
+                    <th class="px-6 py-3 text-left">Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% bookData.forEach((book)=>{ %>
+                 <tr class="border-b hover:bg-gray-50">
+                    <td class="px-6 py-3"><%= book.bookName %></td>
+                    <td class="px-6 py-3"><%= book.bookAuthor %></td>
+                    <td class="px-6 py-3"><%= book.bookPages %></td>
+                    <td class="px-6 py-3"><%= book.bookPrice %></td>
+                    <td class="px-6 py-3"><%=book.available ? "Available" : "Issued" %></td>
+                    <td class="px-6 py-3">
+                        <form action="/issue/<%= book.id %>" method="POST">
+                            <button type="submit" class="bg-green-500 rounded-xl text-white px-4 py-2 border-2 border-black">Issue</button>
+                        </form>
+                    </td>
+                    <td class="px-6 py-3">
+                        <form action="/return/<%= book.id %>" method="POST">
+                            <button type="submit" class="bg-yellow-500 rounded-xl text-white px-4 py-2 border-2 border-black">Return</button>
+                        </form>
+                    </td>
+                    <td class="px-6 py-3">
+                        <form action="/delete/<%= book.id %>" method="POST">
+                            <button type="submit" class="bg-red-500 rounded-xl text-white px-4 py-2 border-2 border-black">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+              <% }) %>
+                
+            </tbody>
+        </table>
+
+        <div>
+        <a href="/"><button type="button" class="bg-red-500 px-5 py-2 rounded-xl my-5" >Back</button></a>
+        </div>
+    </div>
+</body>
+</html>

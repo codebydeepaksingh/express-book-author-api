@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>Add Book</title>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen">
+
+    <div class="flex justify-center items-center min-h-screen px-4">
+
+      <div class="bg-white shadow-xl rounded-xl p-8 w-full max-w-lg">
+
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">
+          Add New Book
+        </h1>
+
+        <form action="/allBooks" method="POST" class="space-y-5">
+
+          <!-- Book Name -->
+          <div>
+            <label class="block text-gray-700 font-semibold mb-2">
+              Book Name
+            </label>
+
+            <input
+              type="text"
+              name="bookName"
+              placeholder="Enter Book Name Here"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+
+
+          <!-- Author -->
+          <div>
+            <label class="block text-gray-700 font-semibold mb-2">
+              Author Name
+            </label>
+
+            <input
+              type="text"
+              name="bookAuthor"
+              placeholder="Enter Author Name Here"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+
+
+          <!-- Pages -->
+          <div>
+            <label class="block text-gray-700 font-semibold mb-2">
+              Book Pages
+            </label>
+
+            <input
+              type="number"
+              name="bookPages"
+              placeholder="Enter Book Pages Here"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+
+
+          <!-- Price -->
+          <div>
+            <label class="block text-gray-700 font-semibold mb-2">
+              Book Price
+            </label>
+
+            <input
+              type="number"
+              name="bookPrice"
+              placeholder="Enter Book Price Here"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+
+
+          <!-- Button -->
+          <button
+            type="submit"
+            class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-200"
+          >
+            Add Book
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </body>
+</html>
